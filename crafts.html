@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>百工之巔 | 臺灣傳奇工藝、造物文明與百年匠魂</title>
+  <meta name="description" content="從廟宇大木作斗拱、交趾陶剪黏、水里蛇窯、砲彈鋼刀、大甲藺草、三峽藍染，到黑手精密車床、后里薩克斯風與半導體奈米微影。探索臺灣四百年造物文明與百年匠魂。">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-rose-50/30 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- 頂部導航列 -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-rose-200/50 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="flex items-center space-x-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-700 via-orange-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-rose-500/25 group-hover:scale-105 transition-transform">
+            <i data-lucide="hammer" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg font-bold tracking-tight bg-gradient-to-r from-rose-950 via-rose-800 to-orange-700 dark:from-rose-200 dark:to-amber-300 bg-clip-text text-transparent">百工之巔</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-300/60 dark:border-rose-800/60">15章旗艦</span>
+            </div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono -mt-0.5">Project FormosaCrafts</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 全系列切換標籤 (Desktop) -->
+      <nav class="hidden lg:flex items-center space-x-1 bg-slate-200/70 dark:bg-slate-800/70 p-1 rounded-xl text-xs font-medium">
+        <a href="index.html" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i>
+          <span>總門戶</span>
+        </a>
+        <a href="history.html" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
+          <i data-lucide="book-marked" class="w-3.5 h-3.5"></i>
+          <span>臺灣史全卷</span>
+        </a>
+        <a href="food.html" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+          <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+          <span>舌尖上的臺灣</span>
+        </a>
+        <a href="railway.html" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">
+          <i data-lucide="train" class="w-3.5 h-3.5"></i>
+          <span>島嶼鐵道物語</span>
+        </a>
+        <a href="crafts.html" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-700 to-orange-600 text-white shadow-sm font-semibold">
+          <i data-lucide="hammer" class="w-3.5 h-3.5"></i>
+          <span>百工之巔</span>
+        </a>
+      </nav>
+
+      <!-- 視角切換器 (Tab Switcher) -->
+      <div class="hidden md:flex items-center bg-rose-100/70 dark:bg-slate-800/70 p-1 rounded-xl text-xs font-medium border border-rose-200/40 dark:border-slate-700/60">
+        <button id="viewGridBtn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-rose-900 dark:text-rose-200 shadow-sm transition-all font-semibold">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          <span>百工聚落目錄</span>
+        </button>
+        <button id="viewTimelineBtn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-rose-800 dark:hover:text-white transition-all">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          <span>造物時空軸</span>
+        </button>
+        <button id="viewMapBtn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-rose-800 dark:hover:text-white transition-all">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span>全島百工地圖</span>
+        </button>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <button id="themeToggle" aria-label="切換深淺模式" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-rose-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+        </button>
+
+        <a href="https://github.com/clive520/taiwan-history" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-1.5 px-3 py-1.5 text-sm font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-rose-100/80 hover:bg-rose-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 手機版大系切換列 -->
+  <div class="lg:hidden flex items-center justify-around bg-slate-200/90 dark:bg-slate-800/90 border-b border-slate-300 dark:border-slate-700 px-2 py-1.5 text-[11px] font-medium overflow-x-auto">
+    <a href="index.html" class="flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white shrink-0">
+      <i data-lucide="home" class="w-3.5 h-3.5"></i> 門戶
+    </a>
+    <span class="text-slate-300 dark:text-slate-600">|</span>
+    <a href="history.html" class="text-slate-600 dark:text-slate-400 hover:text-emerald-600 flex items-center gap-1 shrink-0">
+      <i data-lucide="book-marked" class="w-3.5 h-3.5"></i> 臺灣史
+    </a>
+    <span class="text-slate-300 dark:text-slate-600">|</span>
+    <a href="food.html" class="text-slate-600 dark:text-slate-400 hover:text-amber-600 flex items-center gap-1 shrink-0">
+      <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 舌尖
+    </a>
+    <span class="text-slate-300 dark:text-slate-600">|</span>
+    <a href="railway.html" class="text-slate-600 dark:text-slate-400 hover:text-indigo-600 flex items-center gap-1 shrink-0">
+      <i data-lucide="train" class="w-3.5 h-3.5"></i> 鐵道
+    </a>
+    <span class="text-slate-300 dark:text-slate-600">|</span>
+    <a href="crafts.html" class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1 shrink-0">
+      <i data-lucide="hammer" class="w-3.5 h-3.5"></i> 百工
+    </a>
+  </div>
+
+  <!-- 手機版視角切換器 -->
+  <div class="md:hidden flex items-center justify-around bg-rose-50/80 dark:bg-slate-900 border-b border-rose-200/60 dark:border-slate-800 p-2 text-xs font-medium sticky top-16 z-40">
+    <button id="mobileViewGridBtn" class="flex items-center space-x-1 py-1.5 px-3 rounded-lg bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 font-bold shadow-sm">
+      <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+      <span>目錄</span>
+    </button>
+    <button id="mobileViewTimelineBtn" class="flex items-center space-x-1 py-1.5 px-3 rounded-lg text-slate-600 dark:text-slate-400">
+      <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+      <span>時空軸</span>
+    </button>
+    <button id="mobileViewMapBtn" class="flex items-center space-x-1 py-1.5 px-3 rounded-lg text-slate-600 dark:text-slate-400">
+      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+      <span>百工地圖</span>
+    </button>
+  </div>
+
+  <!-- Hero 英雄區 -->
+  <section class="relative py-12 md:py-16 overflow-hidden bg-gradient-to-b from-rose-100/50 via-orange-50/20 to-transparent dark:from-rose-950/20 dark:via-transparent dark:to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 text-xs font-medium mb-4 border border-rose-300/50 dark:border-rose-800/50 shadow-sm">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400"></i>
+        <span>臺灣文史大系 &bull; 傳奇工藝與百年匠魂</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+        百工之巔：<span class="bg-gradient-to-r from-rose-700 via-orange-600 to-amber-600 bg-clip-text text-transparent">臺灣傳奇工藝、造物文明與百年匠魂</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+        在機械大量複製的年代，那些深植於木石、泥火、纖維與金屬中的手指溫度，如何守護這座島嶼的造物靈魂？從鹿港大木作斗拱、屋脊交趾陶與水里蛇窯，到大甲藺草、三峽藍染、黑手精密車床與半導體奈米微影。
+      </p>
+
+      <!-- 統計數據徽章 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-rose-200/60 dark:border-slate-800 shadow-sm backdrop-blur">
+          <div class="text-2xl font-black text-rose-600 dark:text-rose-400">15</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">傳奇工藝長卷</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-rose-200/60 dark:border-slate-800 shadow-sm backdrop-blur">
+          <div class="text-2xl font-black text-orange-600 dark:text-orange-400">4</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">造物文明篇章</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-rose-200/60 dark:border-slate-800 shadow-sm backdrop-blur">
+          <div class="text-2xl font-black text-rose-700 dark:text-rose-300">400+</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">年手工至微米演進</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-rose-200/60 dark:border-slate-800 shadow-sm backdrop-blur">
+          <div class="text-2xl font-black text-amber-600 dark:text-amber-400">4K & 播客</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">雙規格多媒體對應</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要互動內容區 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+    <!-- 篩選與搜尋列 -->
+    <div class="mb-8 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+        <!-- 時期分類 Tabs -->
+        <div class="flex items-center space-x-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none" id="periodTabs">
+          <!-- 由 JS 動態生成 -->
+        </div>
+
+        <!-- 搜尋框 -->
+        <div class="relative w-full md:w-72 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="搜尋匠師、工藝聚落或技法..."
+            class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500 dark:focus:ring-rose-400 transition-all shadow-sm"
+          >
+          <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 狀態提示 -->
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+        <span id="resultsCount">載入中...</span>
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span> 專題長文</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span> YouTube 影片</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-500"></span> 深度對談播客</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 視圖一：章節卡片網格 -->
+    <section id="gridSection">
+      <div id="chaptersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 由 JS 動態渲染卡片 -->
+      </div>
+    </section>
+
+    <!-- 視圖二：造物時空軸 -->
+    <section id="timelineSection" class="hidden">
+      <div class="relative max-w-4xl mx-auto py-6" id="timelineContainer">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-rose-200 dark:bg-rose-900/60 transform md:-translate-x-1/2"></div>
+        <div id="timelineList" class="space-y-8"></div>
+      </div>
+    </section>
+
+    <!-- 視圖三：全島百工聚落時空地圖 -->
+    <section id="mapSection" class="hidden">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">臺灣傳奇百工與工藝聚落時空地圖</h2>
+        <p class="text-sm text-slate-500">點擊地圖上的工藝聚落坐標，探索廟宇大木、蛇窯柴燒、藍染織布與精密機械現場</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-rose-200/80 dark:border-slate-800 shadow-sm">
+        <div id="mapContainer" class="h-[550px] w-full rounded-xl"></div>
+      </div>
+    </section>
+
+    <!-- 空搜尋狀態 -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <div class="w-16 h-16 rounded-full bg-rose-50 dark:bg-slate-800 text-rose-500 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">找不到相符的百工專題</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400">請嘗試更換關鍵字（如：斗拱、交趾陶、蛇窯、藍染、薩克斯風）或重設分期</p>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="border-t border-rose-200/60 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/50 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center space-x-2">
+        <i data-lucide="hammer" class="w-4 h-4 text-rose-500"></i>
+        <span>百工之巔專題寫作與數位文庫 &copy; 2026 &bull; Project FormosaCrafts</span>
+      </div>
+      <div class="flex items-center space-x-4 flex-wrap justify-center">
+        <a href="index.html" class="hover:text-rose-500 transition-colors">文庫總門戶</a>
+        <span>&bull;</span>
+        <a href="history.html" class="hover:text-emerald-500 transition-colors">臺灣史全卷</a>
+        <span>&bull;</span>
+        <a href="food.html" class="hover:text-amber-500 transition-colors">舌尖上的臺灣</a>
+        <span>&bull;</span>
+        <a href="railway.html" class="hover:text-indigo-500 transition-colors">島嶼鐵道物語</a>
+        <span>&bull;</span>
+        <a href="article.html?series=crafts&file=百工之巔/00_專案計畫與規範/百工之巔專題寫作與數位文庫計畫書.md" class="hover:text-rose-500 transition-colors">查看百工計畫書</a>
+        <span>&bull;</span>
+        <a href="https://github.com/clive520/taiwan-history" target="_blank" class="hover:text-rose-500 transition-colors">GitHub 開源專案</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data-crafts.js"></script>
+  <script src="js/crafts-app.js"></script>
+</body>
+</html>
