@@ -220,6 +220,7 @@
   <script src="js/data-food.js"></script>
   <script src="js/data-railway.js"></script>
   <script src="js/data-crafts.js"></script>
+  <script src="js/data-arch.js"></script>
   <script>
     lucide.createIcons();
 
@@ -245,13 +246,21 @@
       let isFood = (seriesParam === 'food') || (fileParam && (fileParam.includes('舌尖上的臺灣') || fileParam.includes('food')));
       let isRailway = (seriesParam === 'railway') || (fileParam && (fileParam.includes('島嶼鐵道物語') || fileParam.includes('railway'))) || (idParam && idParam.startsWith('rail_'));
       let isCrafts = (seriesParam === 'crafts') || (fileParam && (fileParam.includes('百工之巔') || fileParam.includes('crafts'))) || (idParam && idParam.startsWith('crafts_'));
+      let isArch = (seriesParam === 'arch') || (fileParam && (fileParam.includes('島嶼築跡') || fileParam.includes('arch'))) || (idParam && idParam.startsWith('arch_'));
 
       const historyData = typeof TAIWAN_HISTORY_DATA !== 'undefined' ? TAIWAN_HISTORY_DATA : [];
       const foodData = typeof TAIWAN_FOOD_DATA !== 'undefined' ? TAIWAN_FOOD_DATA : [];
       const railwayData = typeof TAIWAN_RAILWAY_DATA !== 'undefined' ? TAIWAN_RAILWAY_DATA : [];
       const craftsData = typeof CRAFTS_TOPICS_DATA !== 'undefined' ? CRAFTS_TOPICS_DATA : [];
+      const archData = typeof ARCH_TOPICS_DATA !== 'undefined' ? ARCH_TOPICS_DATA : [];
 
-      if (isCrafts) {
+      if (isArch) {
+        if (idParam && archData.length > 0) {
+          matchedTopic = archData.find(t => t.id === idParam);
+        } else if (fileParam && archData.length > 0) {
+          matchedTopic = archData.find(t => `${t.periodFolder}/${t.file}` === filePath || t.file === filePath || filePath.endsWith(t.file));
+        }
+      } else if (isCrafts) {
         if (idParam && craftsData.length > 0) {
           matchedTopic = craftsData.find(t => t.id === idParam);
         } else if (fileParam && craftsData.length > 0) {
@@ -279,7 +288,11 @@
 
       // 若指定資料庫沒找到，且未強制指定 seriesParam，嘗試在其他資料庫找
       if (!matchedTopic && !seriesParam) {
-        if (craftsData.length > 0) {
+        if (archData.length > 0) {
+          matchedTopic = archData.find(t => (idParam && t.id === idParam) || (fileParam && (`${t.periodFolder}/${t.file}` === fileParam || t.file === fileParam || fileParam.endsWith(t.file))));
+          if (matchedTopic) isArch = true;
+        }
+        if (!matchedTopic && craftsData.length > 0) {
           matchedTopic = craftsData.find(t => (idParam && t.id === idParam) || (fileParam && (`${t.periodFolder}/${t.file}` === fileParam || t.file === fileParam || fileParam.endsWith(t.file))));
           if (matchedTopic) isCrafts = true;
         }
@@ -310,7 +323,26 @@
       const seriesBreadcrumb = document.getElementById('seriesBreadcrumb');
       const footerBrand = document.getElementById('footerBrand');
 
-      if (isCrafts) {
+      if (isArch) {
+        if (topBackBtn) {
+          topBackBtn.href = 'arch.html';
+          topBackBtn.className = 'flex items-center space-x-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors';
+          topBackBtn.querySelector('span').textContent = '返回《島嶼築跡》目錄';
+        }
+        if (bottomBackBtn) {
+          bottomBackBtn.href = 'arch.html';
+          bottomBackBtn.className = 'flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-cyan-600';
+          bottomBackBtn.innerHTML = '<i data-lucide="chevron-left" class="w-4 h-4"></i> 回到《島嶼築跡》專題清單';
+        }
+        if (seriesBreadcrumb) {
+          seriesBreadcrumb.href = 'arch.html';
+          seriesBreadcrumb.textContent = '島嶼築跡';
+          seriesBreadcrumb.className = 'hover:text-cyan-600 font-medium';
+        }
+        if (footerBrand) {
+          footerBrand.innerHTML = '島嶼築跡專題寫作與數位文庫 &copy; 2026 &bull; Project FormosaArchitecture';
+        }
+      } else if (isCrafts) {
         if (topBackBtn) {
           topBackBtn.href = 'crafts.html';
           topBackBtn.className = 'flex items-center space-x-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 transition-colors';
@@ -396,10 +428,10 @@
       if (matchedTopic) {
         document.getElementById('breadcrumbCategory').textContent = matchedTopic.periodName;
         document.getElementById('breadcrumbTitle').textContent = matchedTopic.title;
-        document.title = `${matchedTopic.title} | ${isCrafts ? '百工之巔' : (isRailway ? '島嶼鐵道物語' : (isFood ? '舌尖上的臺灣' : '臺灣史'))}數位文庫`;
+        document.title = `${matchedTopic.title} | ${isArch ? '島嶼築跡' : (isCrafts ? '百工之巔' : (isRailway ? '島嶼鐵道物語' : (isFood ? '舌尖上的臺灣' : '臺灣史')))}數位文庫`;
 
         // 檢查多媒體影音與精裝封面配置
-        setupMediaPlayers(matchedTopic, isFood || isRailway || isCrafts);
+        setupMediaPlayers(matchedTopic, isFood || isRailway || isCrafts || isArch);
       } else {
         const parts = filePath.split('/');
         document.getElementById('breadcrumbTitle').textContent = parts[parts.length - 1].replace('.md', '');
